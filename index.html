@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小說創作加油站 ✍️</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #636e72;
+            font-style: italic;
+        }
+
+        /* 通知設定區塊 */
+        .notification-setting {
+            background: #e8e8ff;
+            border: 1px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .notification-setting p {
+            margin: 0;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .btn-notice {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-notice:hover {
+            background-color: #5b4cc4;
+        }
+
+        /* 表單樣式 */
+        .input-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-section input {
+            padding: 10px;
+            border: 1px solid #dfe6e9;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 200px;
+            font-size: 16px;
+        }
+
+        .input-section button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .input-section button:hover {
+            background-color: #5b4cc4;
+        }
+
+        /* 小說目標卡片樣式 */
+        .novel-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .novel-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary-color);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .novel-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .novel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .novel-title {
+            font-size: 1.4rem;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff7675;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: #f1f2f6;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #747d8c;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* 活躍度標籤顏色 */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .status-high { background-color: #2ed573; }   /* 觸手怪 */
+        .status-medium { background-color: #ffa502; } /* 穩定更新 */
+        .status-low { background-color: #ff4757; }    /* 鴿子模式 */
+
+        /* 更新操作區 */
+        .update-action {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            border-top: 1px dashed #dfe6e9;
+            padding-top: 15px;
+        }
+
+        .update-action input {
+            width: 120px;
+            padding: 6px;
+            border: 1px solid #dfe6e9;
+            border-radius: 4px;
+        }
+
+        .update-action button {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .motivate-msg {
+            font-size: 13px;
+            color: #57606f;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>✍️ 小說創作碼字加油站</h1>
+        <p>「靈感總會來的，但它必須發現你正在動筆。」—— 每個偉大的故事，都始於第一行字。</p>
+    </header>
+
+    <div class="notification-setting">
+        <p>📢 想要在回報字數時，讓手機彈出精美獎勵通知嗎？</p>
+        <button class="btn-notice" onclick="requestNotificationPermission()">開啟手機彈出通知</button>
+    </div>
+
+    <div class="input-section">
+        <input type="text" id="novelName" placeholder="輸入新小說的書名或創作目標...">
+        <button onclick="addNovel()">開啟新坑！</button>
+    </div>
+
+    <div id="novelList" class="novel-list"></div>
+</div>
+
+<script>
+    // 從 localStorage 讀取資料或初始化空陣列
+    let novels = JSON.parse(localStorage.getItem('novels')) || [];
+
+    // 初始化渲染
+    renderNovels();
+
+    // 定時器：每分鐘更新一次「距離現在時間」，保持即時性
+    setInterval(renderNovels, 60000);
+
+    // 要求通知權限
+    function requestNotificationPermission() {
+        if (!("Notification" in window)) {
+            alert("這個瀏覽器或設備不支援系統通知 😭");
+            return;
+        }
+
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") {
+                alert("太棒了！通知權限已開啟 🥳");
+                new Notification("✍️ 催更加油站", { body: "連線成功！接下來只要你回報字數，我就會為你歡呼！" });
+            } else if (permission === "denied") {
+                alert("你拒絕了通知權限，這樣回報字數時就不會彈出手機提示囉 😢");
+            }
+        });
+    }
+
+    // 發送觸發通知（整合進字數更新）
+    function sendPushNotification(novelName, addedWords) {
+        if ("Notification" in window && Notification.permission === "granted") {
+            const options = {
+                body: `《${novelName}》剛剛成功注入了 ${addedWords} 個字！讀者們正在路上，繼續保持火熱狀態！🔥`,
+                icon: "https://cdn-icons-png.flaticon.com/512/3060/3060029.png", // 精美筆尖圖標
+                vibrate: [200, 100, 200], // 讓部分 Android 手機產生震動效果
+                badge: "✍️"
+            };
+            new Notification("✨ 碼字成就解鎖！", options);
+        }
+    }
+
+    // 新增小說
+    function addNovel() {
+        const input = document.getElementById('novelName');
+        const name = input.value.trim();
+        
+        if (!name) {
+            alert('請輸入書名！');
+            return;
+        }
+
+        const newNovel = {
+            id: Date.now(),
+            name: name,
+            wordCount: 0,
+            lastUpdated: new Date().toISOString(), // 預設新增時間為第一次更新時間
+        };
+
+        novels.push(newNovel);
+        saveAndRender();
+        input.value = '';
+    }
+
+    // 刪除小說
+    function deleteNovel(id) {
+        if(confirm('確定要刪除這個寫作目標嗎？資料將無法復原喔！')) {
+            novels = novels.filter(novel => novel.id !== id);
+            saveAndRender();
+        }
+    }
+
+    // 更新字數
+    function updateWords(id) {
+        const input = document.getElementById(`words-input-${id}`);
+        const addWords = parseInt(input.value);
+
+        if (isNaN(addWords) || addWords <= 0) {
+            alert('請輸入正確的更新字數（正整數）！');
+            return;
+        }
+
+        const novel = novels.find(n => n.id === id);
+        if (novel) {
+            novel.wordCount += addWords;
+            novel.lastUpdated = new Date().toISOString(); // 更新時間
+            
+            // 觸發彈出通知
+            sendPushNotification(novel.name, addWords);
+
+            saveAndRender();
+        }
+    }
+
+    // 儲存並重新渲染
+    function saveAndRender() {
+        localStorage.setItem('novels', JSON.stringify(novels));
+        renderNovels();
+    }
+
+    // 計算時間差與獲取活躍度資訊
+    function getStatusAndDuration(isoString) {
+        const lastDate = new Date(isoString);
+        const now = new Date();
+        const diffMs = now - lastDate;
+        
+        const diffMins = Math.floor(diffMs / (1000 * 60));
+        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+        let durationStr = "";
+        let badgeClass = "";
+        let badgeText = "";
+        let motivate = "";
+
+        // 1. 計算時間顯示
+        if (diffMins < 1) {
+            durationStr = "剛剛更新";
+        } else if (diffMins < 60) {
+            durationStr = `${diffMins} 分鐘前`;
+        } else if (diffHours < 24) {
+            durationStr = `${diffHours} 小時前`;
+        } else {
+            durationStr = `${diffDays} 天前`;
+        }
+
+        // 2. 判斷活躍度 (依據時間天數)
+        if (diffDays < 2) {
+            badgeClass = "status-high";
+            badgeText = "🔥 觸手怪模式 (極度活躍)";
+            motivate = "太強了！這個更新速度簡直是讀者的福音，繼續保持！";
+        } else if (diffDays < 7) {
+            badgeClass = "status-medium";
+            badgeText = "☕ 穩定輸出中";
+            motivate = "進度很穩定！規律的創作最能鍛鍊筆力，加油！";
+        } else {
+            badgeClass = "status-low";
+            badgeText = "💤 鴿子孵化中 (拖更警告)";
+            motivate = "靈感在迷路嗎？沒關係，寫個100字也算前進，動筆吧！";
+        }
+
+        return { durationStr, badgeClass, badgeText, motivate };
+    }
+
+    // 渲染網頁畫面
+    function renderNovels() {
+        const listContainer = document.getElementById('novelList');
+        listContainer.innerHTML = '';
+
+        if (novels.length === 0) {
+            listContainer.innerHTML = '<p style="text-align:center; color:#aaa; margin-top:30px;">目前還沒有目標，快在上方建立你的第一個小說目標吧！</p>';
+            return;
+        }
+
+        novels.forEach(novel => {
+            const info = getStatusAndDuration(novel.lastUpdated);
+            const formattedDate = new Date(novel.lastUpdated).toLocaleString('zh-TW', { hour12: false });
+
+            const card = document.createElement('div');
+            card.className = 'novel-card';
+            card.innerHTML = `
+                <div class="novel-header">
+                    <h3 class="novel-title">《${novel.name}》</h3>
+                    <button class="delete-btn" onclick="deleteNovel(${novel.id})">刪除目標</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">累積字數</div>
+                        <div class="stat-value" style="color:#6c5ce7;">${novel.wordCount.toLocaleString()} 字</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">距離上次更新</div>
+                        <div class="stat-value">${info.durationStr}</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">上次更新時間</div>
+                        <div class="stat-value" style="font-size:12px; font-weight:normal;">${formattedDate}</div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="status-badge ${info.badgeClass}">${info.badgeText}</span>
+                </div>
+
+                <p class="motivate-msg">💡 隊友叮嚀：${info.motivate}</p>
+
+                <div class="update-action">
+                    <input type="number" id="words-input-${novel.id}" placeholder="今天寫了幾字？" min="1">
+                    <button onclick="updateWords(${novel.id})">回報進度</button>
+                </div>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
